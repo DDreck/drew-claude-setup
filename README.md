@@ -5,7 +5,7 @@ My preferred Claude Code environment, packaged as a skill.
 ## Install
 
 ```bash
-cp -r dloffre-claude-setup ~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/
+cp -r dloffre-claude-setup ~/.claude/skills/
 ```
 
 Restart Claude Code, then run `/dloffre-claude-setup`.
