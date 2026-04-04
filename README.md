@@ -5,13 +5,10 @@ My preferred Claude Code environment, packaged as a skill.
 ## Install
 
 ```bash
-git clone https://github.com/dloffredo/claude-setup /tmp/claude-setup \
-  && cp -r /tmp/claude-setup/dloffre-claude-setup \
-     ~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/ \
-  && rm -rf /tmp/claude-setup
+cp -r dloffre-claude-setup ~/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/
 ```
 
-Then restart Claude Code and run `/dloffre-claude-setup`.
+Restart Claude Code, then run `/dloffre-claude-setup`.
 
 ## What it does
 
