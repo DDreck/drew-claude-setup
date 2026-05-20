@@ -1,67 +1,49 @@
 # claude-setup
 
-My preferred Claude Code environment, packaged as a skill.
+Drew's preferred Claude Code environment, packaged as a skill.
 
 ## Install
 
 ```bash
-cp -r dloffre-claude-setup ~/.claude/skills/
+cp -r drew-claude-setup ~/.claude/skills/
 ```
 
-Restart Claude Code, then run `/dloffre-claude-setup`.
+Restart Claude Code, then run `/drew-claude-setup`.
 
 ## What it does
 
-The skill audits your machine, shows you a plan, and applies only what's missing:
+The skill audits the machine, shows a plan, and applies only what's missing or different:
 
-- **CLI tools** — ghostty, jq, ripgrep, fd, ast-grep, shellcheck, shfmt, actionlint, zizmor, macos-trash, node, pnpm, uv, oxlint
-- **Shell aliases** — `claude-yolo`, `claude-tele`, `less` -> `bat`
-- **Statusline** — custom status bar showing model, branch, context usage, session time
-- **Settings.json** — merges preferred keys (statusLine, model, plugins, marketplaces) with existing config
-- **CLAUDE.md** — global development standards (philosophy, code quality, workflow rules)
-- **Plugins** — agent-browser, skill-creator, telegram, frontend-design, superpowers
+- **Shell alias** (`~/.bashrc`) — `claude-yolo` for `claude --dangerously-skip-permissions`
+- **Statusline** — two-line bar showing model, folder, branch, context-usage progress bar, and session time
+- **`~/.claude/settings.json`** — merges preferred keys (statusLine, model, effortLevel, plugins, marketplaces) with existing config
+- **`~/.claude/CLAUDE.md`** — global development standards (philosophy, code quality, workflow), merged from drew's notes and Karpathy's CLAUDE.md
+- **Plugins** — agent-browser, skill-creator, frontend-design, superpowers
+- **Additional skills** — anything declared in `drew-claude-setup/skills.json` (local or fetched from a GitHub repo)
 
-It handles fresh installs, partial setups, and merging with existing config. Never overwrites without showing you the diff first.
+Linux-first (bash). The skill does not install OS packages — `jq` and `git` need to be on PATH for the statusline; install them yourself if missing.
 
-## Initial seed
+## Adding more skills
 
-The raw setup notes this skill was built from:
+To extend the setup with a new skill, edit `drew-claude-setup/skills.json`. Two source types:
 
+```json
+{
+  "skills": [
+    {
+      "name": "my-local-skill",
+      "type": "local",
+      "path": "skills/my-local-skill"
+    },
+    {
+      "name": "karpathy-guidelines",
+      "type": "github",
+      "repo": "multica-ai/andrej-karpathy-skills",
+      "ref": "main",
+      "subdir": "skills/karpathy-guidelines"
+    }
+  ]
+}
 ```
-# zshrc:
 
-alias claude-yolo="claude --dangerously-skip-permissions"
-alias less='bat'
-alias claude-yolo="claude --dangerously-skip-permissions"
-alias claude-tele="claude --dangerously-skip-permissions --channels plugin:telegram@claude-plugins-official"
-
-# installs:
-
-brew install --cask ghostty
-brew install jq ripgrep fd ast-grep shellcheck shfmt \
-  actionlint zizmor macos-trash node@22 pnpm uv
-
-npm install -g oxlint agent-browser
-
-
-# status line:
-
-mkdir -p ~/.claude
-cp scripts/statusline.sh ~/.claude/statusline.sh
-chmod +x ~/.claude/statusline.sh
-
-# plugins:
-
-/plugin marketplace add vercel-labs/agent-browser
-/plugin install agent-browser@agent-browser
-
-/plugin install superpowers@claude-plugins-official
-
-
-# settings files:
-
-(these should be MERGED with what already exists)
-
-* @CLAUDE.md -> ~/.claude/CLAUDE.md
-* @settings.json -> ~/.claude/settings.json
-```
+For local skills, drop the skill folder into `drew-claude-setup/skills/` and add the entry. For GitHub skills, just add the entry — the setup skill will clone and copy on next run. Full schema and install behavior are documented in `drew-claude-setup/SKILL.md`.

@@ -1,0 +1,4 @@
+{
+  "$schema_comment": "Each entry tells drew-claude-setup how to install one skill into ~/.claude/skills/. See SKILL.md for the full schema.",
+  "skills": []
+}
